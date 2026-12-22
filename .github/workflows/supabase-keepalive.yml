@@ -3,10 +3,14 @@ name: supabase-keepalive
 # as activity. Target system_pages: anon-readable by policy, part of the Portrox
 # bootstrap schema (so it exists in EVERY project), no tenant data, never written
 # by visitors. Do NOT target legacy tables that Portrox may drop.
+# Daily. This is the ONLY liveness signal that runs when the author's machine
+# is off - the Portrox-local keepalive (scripts/keepalive.mjs + a systemd timer)
+# can UNPAUSE via the Management API but only fires while WSL is running. Both
+# are needed; neither alone is sufficient.
 # NOTE: GitHub disables scheduled workflows after 60 days of repo inactivity;
 # any push re-enables them.
 on:
-  schedule: [{ cron: '0 3 * * 1,4' }]
+  schedule: [{ cron: '0 3 * * *' }]
   workflow_dispatch:
 permissions: {}
 jobs:
